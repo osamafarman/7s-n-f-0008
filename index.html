@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>درس الأعياد الدينية - تفاعلي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-main: #ffffff;
+            --text-sec: #b3b3b3;
+            --accent: #bb86fc;
+            --success: #4caf50;
+            --error: #f44336;
+            
+            /* ألوان الكلمات المتمايزة */
+            --c1: #64b5f6; /* أزرق */
+            --c2: #81c784; /* أخضر */
+            --c3: #ffb74d; /* برتقالي */
+            --c4: #ba68c8; /* بنفسجي */
+            --c5: #4dd0e1; /* تيل */
+            --c6: #f06292; /* وردي */
+            --c7: #ffd54f; /* أصفر */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+
+        /* الطباعة والألوان */
+        .ar-text {
+            font-family: 'Amiri', serif;
+            font-size: 2.4rem;
+            line-height: 2;
+            text-align: right;
+        }
+
+        .tr-text {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.2rem;
+            color: var(--text-sec);
+            direction: ltr;
+            text-align: left;
+            margin-top: 10px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            display: none;
+        }
+
+        .w {
+            display: inline-block;
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.2s;
+            margin: 0 2px;
+            font-weight: bold;
+        }
+
+        .w:hover {
+            transform: scale(1.1);
+        }
+
+        /* Tooltip */
+        .w::before {
+            content: attr(data-tr);
+            position: absolute;
+            bottom: 110%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #333;
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: 'Tajawal', sans-serif;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s;
+            z-index: 10;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            direction: ltr;
+        }
+
+        .w:hover::before {
+            opacity: 1;
+            bottom: 125%;
+        }
+
+        .c1 { color: var(--c1); }
+        .c2 { color: var(--c2); }
+        .c3 { color: var(--c3); }
+        .c4 { color: var(--c4); }
+        .c5 { color: var(--c5); }
+        .c6 { color: var(--c6); }
+        .c7 { color: var(--c7); }
+
+        /* Layout */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1.title {
+            text-align: center;
+            color: var(--accent);
+            margin-bottom: 30px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 15px;
+            font-size: 1.8rem;
+        }
+
+        /* Cards */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            border: 1px solid #333;
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background-color: #2c2c2c;
+            color: var(--text-main);
+            border: 1px solid #444;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-family: 'Tajawal', sans-serif;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        button:hover {
+            background-color: #3d3d3d;
+            border-color: var(--accent);
+        }
+
+        /* Word Cards Container */
+        .word-cards {
+            display: none;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+            padding: 15px;
+            background: #181818;
+            border-radius: 8px;
+        }
+
+        .word-card {
+            background: #252525;
+            padding: 10px 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #333;
+        }
+
+        .word-card .ar { font-family: 'Amiri', serif; font-size: 1.8rem; margin-bottom: 5px; }
+        .word-card .tr { font-size: 1rem; color: var(--text-sec); direction: ltr; }
+
+        /* Floating Nav Button */
+        .fab-container {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 1000;
+        }
+
+        .fab {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--accent);
+            color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(187, 134, 252, 0.4);
+            border: none;
+            transition: transform 0.3s;
+        }
+
+        .fab:hover {
+            transform: scale(1.1);
+        }
+
+        .fab-menu {
+            position: absolute;
+            bottom: 70px;
+            left: 0;
+            background-color: var(--card-bg);
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            min-width: 220px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+
+        .fab-menu.show {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .fab-menu button {
+            background: transparent;
+            border: none;
+            justify-content: flex-start;
+            padding: 10px;
+            width: 100%;
+        }
+
+        .fab-menu button:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .fab-menu button.active-nav {
+            color: var(--accent);
+            background: rgba(187, 134, 252, 0.1);
+        }
+
+        /* Dialogue */
+        .dialogue-line {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+            border-bottom: 1px dashed #333;
+            padding-bottom: 15px;
+        }
+        .speaker {
+            color: var(--accent);
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+        }
+
+        /* Fill in blanks */
+        .word-bank {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+            justify-content: center;
+        }
+        .bank-word {
+            background-color: #333;
+            border: 2px solid var(--accent);
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Amiri', serif;
+            font-size: 1.8rem;
+            transition: all 0.2s;
+        }
+        .bank-word.selected { background-color: var(--accent); color: #000; transform: scale(1.1); }
+        .bank-word.used { opacity: 0.3; pointer-events: none; border-style: dashed; }
+        
+        .blank {
+            display: inline-block;
+            min-width: 100px;
+            height: 45px;
+            border-bottom: 2px dashed #888;
+            margin: 0 10px;
+            text-align: center;
+            cursor: pointer;
+            color: var(--accent);
+            font-family: 'Amiri', serif;
+            font-size: 2rem;
+            line-height: 1;
+            vertical-align: middle;
+            transition: all 0.3s;
+        }
+        .blank:hover { border-color: var(--accent); background: rgba(255,255,255,0.05); }
+        
+        .tr-blank-placeholder { color: #888; font-style: italic; }
+        .tr-ans-revealed { color: var(--success); font-weight: bold; font-size: 1.1em; display: none; }
+
+        /* True or False */
+        .tf-btns {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .tf-btn {
+            font-size: 1.5rem;
+            padding: 10px 25px;
+            border-radius: 8px;
+            border: 2px solid #555;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .tf-btn.true:hover { border-color: var(--success); color: var(--success); }
+        .tf-btn.false:hover { border-color: var(--error); color: var(--error); }
+        
+        .tf-btn.correct { background-color: var(--success); color: #000; border-color: var(--success); }
+        .tf-btn.wrong { background-color: var(--error); color: #fff; border-color: var(--error); }
+        .tf-btn.disabled { pointer-events: none; opacity: 0.5; }
+
+        /* Ordering */
+        .order-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            background: rgba(255,255,255,0.02);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #333;
+        }
+        .order-select {
+            background: #222;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+            padding: 10px;
+            font-size: 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            outline: none;
+        }
+        .order-status {
+            font-size: 1.5rem;
+            min-width: 30px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- القائمة العائمة (تظهر في الزاوية اليسرى السفلية) -->
+    <div class="fab-container">
+        <div class="fab-menu" id="fabMenu">
+            <button onclick="navTo('page1')" class="active-nav">ص 198: المفردات</button>
+            <button onclick="navTo('page2')">ص 199: النص الكامل</button>
+            <button onclick="navTo('page3')">ص 201: الأسئلة</button>
+            <button onclick="navTo('page4')">ص 202: الحوار</button>
+            <button onclick="navTo('page5')">ص 203: صَحّ أَوْ خَطَأ (✔️/✖️)</button>
+            <button onclick="navTo('page6')">ص 205: ترتيب الجمل</button>
+            <button onclick="navTo('page7')">تمرين: اِمْلَأِ الْفَرَاغَاتِ</button>
+        </div>
+        <button class="fab" onclick="toggleMenu()">☰</button>
+    </div>
+
+    <div class="container">
+
+        <!-- =================== الصفحة 198: المفردات =================== -->
+        <div id="page1" class="page active">
+            <h1 class="title">ص 198: الدَّرْسُ الثَّالِثُ - الْأَعْيَادُ الدِّينِيَّةُ</h1>
+            <div id="vocabContainer"></div>
+        </div>
+
+        <!-- =================== الصفحة 199: النص الكامل =================== -->
+        <div id="page2" class="page">
+            <h1 class="title">ص 199: نَصُّ الْعِيدِ</h1>
+            <div class="card" id="fullTextContainer">
+                <div class="ar-text" style="text-align: center; margin-bottom: 30px; border-bottom: 1px dashed #444; padding-bottom: 20px;">
+                    <span class="w c1" data-tr="İslam'da">فِي الْإِسْلَامِ</span>
+                    <span class="w c2" data-tr="iki bayram">عِيدَانِ،</span>
+                    <span class="w c3" data-tr="ve onlar">وَهُمَا</span>
+                    <span class="w c4" data-tr="Ramazan Bayramı">عِيدُ الْفِطْرِ</span>
+                    <span class="w c5" data-tr="ve Kurban Bayramı">وَعِيدُ الْأَضْحَى.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- =================== الصفحة 201/206: الأسئلة =================== -->
+        <div id="page3" class="page">
+            <h1 class="title">ص 201: أَجِبْ عَنِ الْأَسْئِلَةِ التَّالِيَةِ</h1>
+            <div id="questionsContainer"></div>
+        </div>
+
+        <!-- =================== الصفحة 202: الحوار =================== -->
+        <div id="page4" class="page">
+            <h1 class="title">ص 202: حِوَارٌ - أَيَّامُ الْعِيدِ</h1>
+            <div class="card" id="dialogueContainer"></div>
+        </div>
+
+        <!-- =================== الصفحة 203: صح أو خطأ =================== -->
+        <div id="page5" class="page">
+            <h1 class="title">ص 203: إِقْرَأِ الْجُمَلَ التَّالِيَةَ، ثُمَّ ضَعْ عَلَامَةَ صَحّ (✔️) أَوْ (✖️)</h1>
+            <div id="tfContainer"></div>
+        </div>
+
+        <!-- =================== الصفحة 205: ترتيب الجمل =================== -->
+        <div id="page6" class="page">
+            <h1 class="title">ص 205: رَتِّبِ الْجُمَلَ التَّالِيَةَ حَسَبَ الصُّوَرِ</h1>
+            <div class="card">
+                <p style="color: var(--text-sec); margin-bottom: 20px; font-size: 1.1rem; text-align: center;">اختر الرقم الصحيح من (1 إلى 7) لترتيب الجمل ترتيباً زمنياً صحيحاً ليوم العيد.</p>
+                <div id="orderingContainer"></div>
+                <div class="btn-group" style="justify-content: center; margin-top: 30px;">
+                    <button onclick="checkOrdering()" style="background: var(--c5); color: #000; font-weight: bold; padding: 12px 24px;">✅ تَحَقَّقْ مِنَ التَّرْتِيبِ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- =================== تمرين إضافي: ملء الفراغات =================== -->
+        <div id="page7" class="page">
+            <h1 class="title">تَمْرِينٌ تَفَاعُلِيٌّ: اِمْلَأِ الْفَرَاغَاتِ</h1>
+            
+            <div class="word-bank" id="wordBank">
+                <div class="bank-word" id="w-aidan" onclick="selectWord(this)">عِيدَانِ</div>
+                <div class="bank-word" id="w-mubakkiran" onclick="selectWord(this)">مُبَكِّرًا</div>
+                <div class="bank-word" id="w-masjid" onclick="selectWord(this)">الْمَسْجِدِ</div>
+                <div class="bank-word" id="w-aqaribi" onclick="selectWord(this)">أَقَارِبِي</div>
+                <div class="bank-word" id="w-bikhayr" onclick="selectWord(this)">بِخَيْرٍ</div>
+            </div>
+
+            <div id="blanksContainer"></div>
+
+            <div class="btn-group" style="justify-content: center; margin-top: 30px;">
+                <button onclick="checkAnswers()" style="background: var(--c5); color: #000; font-weight: bold; padding: 12px 24px;">✅ تَحَقَّقْ مِنَ الْإِجَابَاتِ</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // ================= البيانات بالتشكيل الكامل (Data) =================
+        const vocabData = [
+            { ar: [{w:"الْمَلَابِسُ", c:"c1", tr:"Kıyafetler"}, {w:"الْعِيدِيَّةُ", c:"c2", tr:"Bayramlık"}], trSent: "Bayramlık kıyafetler" },
+            { ar: [{w:"عِيدُ", c:"c1", tr:"Bayramı"}, {w:"الْأَضْحَى", c:"c2", tr:"Kurban"}], trSent: "Kurban Bayramı" },
+            { ar: [{w:"عِيدُ", c:"c1", tr:"Bayramı"}, {w:"الْفِطْرِ", c:"c2", tr:"Ramazan"}], trSent: "Ramazan Bayramı" },
+            { ar: [{w:"إِعْطَاءُ", c:"c1", tr:"Vermek"}, {w:"مَصْرُوفِ", c:"c2", tr:"Harçlığı"}, {w:"الْجَيْبِ", c:"c3", tr:"Cep"}], trSent: "Cep harçlığı vermek" },
+            { ar: [{w:"تَقْبِيلُ", c:"c1", tr:"Öpmek"}, {w:"الْيَدِ", c:"c2", tr:"El"}], trSent: "El öpmek" },
+            { ar: [{w:"صَلَاةُ", c:"c1", tr:"Namazı"}, {w:"الْعِيدِ", c:"c2", tr:"Bayram"}], trSent: "Bayram namazı" },
+            { ar: [{w:"الْمُعَايَدَةُ", c:"c1", tr:"Bayramlaşma"}], trSent: "Bayramlaşma" },
+            { ar: [{w:"زِيَارَةُ", c:"c1", tr:"Ziyaret"}, {w:"الْأَقَارِبِ", c:"c2", tr:"Akraba"}], trSent: "Akraba ziyareti" }
+        ];
+
+        const textData = [
+            { ar: [{w:"أَسْتَيْقِظُ", c:"c1", tr:"Uyanırım"}, {w:"مُبَكِّرًا", c:"c2", tr:"erkenden"}, {w:"فِي", c:"c3", tr:"içinde/de"}, {w:"صَبَاحِ", c:"c4", tr:"sabahı"}, {w:"الْعِيدِ.", c:"c5", tr:"bayramın"}], trSent: "Bayram sabahı erkenden uyanırım." },
+            { ar: [{w:"أَلْبَسُ", c:"c1", tr:"Giyerim"}, {w:"الْمَلَابِسَ", c:"c2", tr:"kıyafetleri"}, {w:"الْعِيدِيَّةَ", c:"c3", tr:"bayramlık"}, {w:"فِي", c:"c4", tr:"içinde"}, {w:"صَبَاحِ", c:"c5", tr:"sabahı"}, {w:"الْعِيدِ.", c:"c6", tr:"bayramın"}], trSent: "Bayram sabahı bayramlık kıyafetleri giyerim." },
+            { ar: [{w:"أُصَلِّي", c:"c1", tr:"Kılarım"}, {w:"صَلَاةَ", c:"c2", tr:"namazını"}, {w:"الْعِيدِ", c:"c3", tr:"bayram"}, {w:"مَعَ", c:"c4", tr:"ile"}, {w:"وَالِدِي", c:"c5", tr:"babam"}, {w:"فِي", c:"c6", tr:"içinde"}, {w:"الْمَسْجِدِ.", c:"c7", tr:"camide"}], trSent: "Camide babamla bayram namazını kılarım." },
+            { ar: [{w:"أُقَبِّلُ", c:"c1", tr:"Öperim"}, {w:"أَيْدِيَ", c:"c2", tr:"ellerini"}, {w:"الْكِبَارِ", c:"c3", tr:"büyüklerin"}, {w:"فِي", c:"c4", tr:"içinde"}, {w:"أُسْرَتِي.", c:"c5", tr:"ailem"}], trSent: "Ailemdeki büyüklerin ellerini öperim." },
+            { ar: [{w:"جَدِّي", c:"c1", tr:"Dedem"}, {w:"يُعْطِينِي", c:"c2", tr:"bana verir"}, {w:"مَصْرُوفَ", c:"c3", tr:"harçlığını"}, {w:"الْجَيْبِ.", c:"c4", tr:"cebin"}], trSent: "Dedem bana cep harçlığı verir." },
+            { ar: [{w:"أَزُورُ", c:"c1", tr:"Ziyaret ederim"}, {w:"أَقَارِبِي", c:"c2", tr:"akrabalarımı"}, {w:"مَعَ", c:"c3", tr:"ile"}, {w:"أُسْرَتِي.", c:"c4", tr:"ailem"}], trSent: "Ailemle birlikte akrabalarımı ziyaret ederim." },
+            { ar: [{w:"أَقُولُ", c:"c1", tr:"Derim ki"}, {w:"«كُلُّ", c:"c2", tr:"Her"}, {w:"عَامٍ", c:"c3", tr:"yıl"}, {w:"وَأَنْتُمْ", c:"c4", tr:"sizler"}, {w:"بِخَيْرٍ»", c:"c5", tr:"iyilikle kalın"}, {w:"أَثْنَاءَ", c:"c6", tr:"esnasında"}, {w:"الْمُعَايَدَةِ.", c:"c7", tr:"bayramlaşma"}], trSent: "Bayramlaşma esnasında «Her yıl iyilikle kalın (İyi bayramlar)» derim." }
+        ];
+
+        const questionsData = [
+            { q: "كَمْ عِيدًا فِي الْإِسْلَامِ؟", trQ: "İslam'da kaç bayram vardır?", a: "فِي الْإِسْلَامِ عِيدَانِ، وَهُمَا عِيدُ الْفِطْرِ وَعِيدُ الْأَضْحَى.", trA: "İslam'da iki bayram vardır, onlar Ramazan Bayramı ve Kurban Bayramı'dır." },
+            { q: "مَتَى عِيدُ الْفِطْرِ؟", trQ: "Ramazan Bayramı ne zaman?", a: "عِيدُ الْفِطْرِ بَعْدَ شَهْرِ رَمَضَانَ.", trA: "Ramazan Bayramı Ramazan ayından sonradır." },
+            { q: "كَمْ يَوْمًا يَسْتَغْرِقُ عِيدُ الْفِطْرِ؟", trQ: "Ramazan Bayramı kaç gün sürer?", a: "يَسْتَغْرِقُ عِيدُ الْفِطْرِ ثَلَاثَةَ أَيَّامٍ.", trA: "Ramazan Bayramı üç gün sürer." },
+            { q: "مَتَى عِيدُ الْأَضْحَى؟", trQ: "Kurban Bayramı ne zaman?", a: "عِيدُ الْأَضْحَى فِي شَهْرِ ذِي الْحِجَّةِ.", trA: "Kurban Bayramı Zilhicce ayındadır." },
+            { q: "كَمْ يَوْمًا يَسْتَغْرِقُ عِيدُ الْأَضْحَى؟", trQ: "Kurban Bayramı kaç gün sürer?", a: "يَسْتَغْرِقُ عِيدُ الْأَضْحَى أَرْبَعَةَ أَيَّامٍ.", trA: "Kurban Bayramı dört gün sürer." },
+            { q: "مَاذَا نَفْعَلُ أَيَّامَ الْعِيدِ؟", trQ: "Bayram günlerinde ne yaparız?", a: "نَلْبَسُ الْمَلَابِسَ الْعِيدِيَّةَ، وَنُصَلِّي صَلَاةَ الْعِيدِ، وَنُقَبِّلُ أَيْدِيَ الْكِبَارِ، وَنَزُورُ أَقَارِبَنَا.", trA: "Bayramlık giyeriz, bayram namazı kılarız, büyüklerin ellerini öperiz ve akrabalarımızı ziyaret ederiz." },
+            { q: "مَاذَا نَقُولُ أَثْنَاءَ الْمُعَايَدَةِ؟", trQ: "Bayramlaşma sırasında ne deriz?", a: "نَقُولُ «كُلُّ عَامٍ وَأَنْتُمْ بِخَيْرٍ».", trA: "«İyi bayramlar» deriz." }
+        ];
+
+        const dialogueData = [
+             { sp: "الْمُدَرِّسَةُ", ar: [{w:"يَا",c:"c1",tr:"Ey"},{w:"طُلَّابِي!",c:"c2",tr:"öğrencilerim!"},{w:"كَمْ",c:"c3",tr:"Kaç"},{w:"عِيدًا",c:"c4",tr:"bayram"},{w:"فِي",c:"c5",tr:"içinde"},{w:"الْإِسْلَامِ؟",c:"c6",tr:"İslam'ın"}], trSent: "Öğretmen: Ey öğrencilerim! İslam'da kaç bayram vardır?" },
+            { sp: "كَمَالٌ", ar: [{w:"فِي",c:"c1",tr:"İslam'da"},{w:"الْإِسْلَامِ",c:"c2",tr:"-"},{w:"عِيدَانِ،",c:"c3",tr:"iki bayram var"},{w:"وَهُمَا",c:"c4",tr:"ve onlar"},{w:"عِيدُ الْفِطْرِ",c:"c5",tr:"Ramazan B."},{w:"وَعِيدُ الْأَضْحَى.",c:"c6",tr:"ve Kurban B."}], trSent: "Kemal: İslam'da iki bayram vardır, onlar Ramazan ve Kurban Bayramıdır." },
+            { sp: "الْمُدَرِّسَةُ", ar: [{w:"أَحْسَنْتَ",c:"c1",tr:"Aferin"},{w:"يَا",c:"c2",tr:"ey"},{w:"كَمَالُ!",c:"c3",tr:"Kemal"},{w:"وَمَتَى",c:"c4",tr:"ve ne zaman"},{w:"عِيدُ الْفِطْرِ؟",c:"c5",tr:"Ramazan Bayramı"}], trSent: "Öğretmen: Aferin Kemal! Peki Ramazan Bayramı ne zaman?" },
+            { sp: "عَدْنَانُ", ar: [{w:"عِيدُ",c:"c1",tr:"Bayramı"},{w:"الْفِطْرِ",c:"c2",tr:"Ramazan"},{w:"فِي",c:"c3",tr:"içindedir"},{w:"شَهْرِ",c:"c4",tr:"ayının"},{w:"شَوَّالٍ.",c:"c5",tr:"Şevval"}], trSent: "Adnan: Ramazan Bayramı Şevval ayındadır." },
+            { sp: "الْمُدَرِّسَةُ", ar: [{w:"أَحْسَنْتَ",c:"c1",tr:"Aferin"},{w:"يَا عَدْنَانُ!",c:"c2",tr:"Adnan"},{w:"وَكَمْ",c:"c3",tr:"ve kaç"},{w:"يَوْمًا",c:"c4",tr:"gün"},{w:"يَسْتَغْرِقُ",c:"c5",tr:"sürer"},{w:"عِيدُ الْفِطْرِ؟",c:"c6",tr:"Ramazan B."}], trSent: "Öğretmen: Aferin Adnan! Ve Ramazan Bayramı kaç gün sürer?" },
+            { sp: "عَدْنَانُ", ar: [{w:"يَسْتَغْرِقُ",c:"c1",tr:"Sürer"},{w:"عِيدُ الْفِطْرِ",c:"c2",tr:"Ramazan B."},{w:"ثَلَاثَةَ",c:"c3",tr:"üç"},{w:"أَيَّامٍ.",c:"c4",tr:"gün"}], trSent: "Adnan: Ramazan Bayramı üç gün sürer." },
+            { sp: "الْمُدَرِّسَةُ", ar: [{w:"وَمَتَى",c:"c1",tr:"Ve ne zaman"},{w:"عِيدُ الْأَضْحَى",c:"c2",tr:"Kurban B."},{w:"يَا صَالِحَةُ؟",c:"c3",tr:"Saliha"}], trSent: "Öğretmen: Ve Kurban Bayramı ne zaman Saliha?" },
+            { sp: "صَالِحَةُ", ar: [{w:"عِيدُ الْأَضْحَى",c:"c1",tr:"Kurban B."},{w:"فِي",c:"c2",tr:"içindedir"},{w:"شَهْرِ",c:"c3",tr:"ayının"},{w:"ذِي الْحِجَّةِ.",c:"c4",tr:"Zilhicce"}], trSent: "Saliha: Kurban Bayramı Zilhicce ayındadır." },
+            { sp: "الْمُدَرِّسَةُ", ar: [{w:"أَحْسَنْتِ",c:"c1",tr:"Aferin"},{w:"يَا صَالِحَةُ!",c:"c2",tr:"Saliha"},{w:"وَكَمْ",c:"c3",tr:"ve kaç"},{w:"يَوْمًا",c:"c4",tr:"gün"},{w:"يَسْتَغْرِقُ",c:"c5",tr:"sürer"},{w:"عِيدُ الْأَضْحَى؟",c:"c6",tr:"Kurban B."}], trSent: "Öğretmen: Aferin Saliha! Kurban Bayramı kaç gün sürer?" },
+            { sp: "عَلِيٌّ", ar: [{w:"يَسْتَغْرِقُ",c:"c1",tr:"Sürer"},{w:"عِيدُ الْأَضْحَى",c:"c2",tr:"Kurban B."},{w:"أَرْبَعَةَ",c:"c3",tr:"dört"},{w:"أَيَّامٍ.",c:"c4",tr:"gün"}], trSent: "Ali: Kurban Bayramı dört gün sürer." },
+            { sp: "الْمُدَرِّسَةُ", ar: [{w:"أَحْسَنْتَ",c:"c1",tr:"Aferin"},{w:"يَا عَلِيُّ!",c:"c2",tr:"Ali"},{w:"وَمَاذَا",c:"c3",tr:"ve ne"},{w:"نَفْعَلُ",c:"c4",tr:"yaparız"},{w:"أَيَّامَ",c:"c5",tr:"günlerinde"},{w:"الْعِيدِ؟",c:"c6",tr:"bayram"}], trSent: "Öğretmen: Aferin Ali! Bayram günlerinde ne yaparız?" },
+            { sp: "شَرْمِينُ", ar: [{w:"نَلْبَسُ",c:"c1",tr:"Giyeriz"},{w:"الْمَلَابِسَ الْعِيدِيَّةَ",c:"c2",tr:"bayramlıkları"},{w:"فِي",c:"c3",tr:"-de"},{w:"صَبَاحِ الْعِيدِ.",c:"c4",tr:"bayram sabahı"}], trSent: "Şermin: Bayram sabahı bayramlık kıyafetleri giyeriz." },
+            { sp: "عَلِيٌّ", ar: [{w:"وَنُصَلِّي",c:"c1",tr:"Ve kılarız"},{w:"صَلَاةَ الْعِيدِ",c:"c2",tr:"bayram namazını"},{w:"فِي",c:"c3",tr:"-de"},{w:"الْمَسْجِدِ.",c:"c4",tr:"camide"}], trSent: "Ali: Ve camide bayram namazını kılarız." },
+            { sp: "صَالِحَةُ", ar: [{w:"وَنُقَبِّلُ",c:"c1",tr:"Ve öperiz"},{w:"أَيْدِيَ",c:"c2",tr:"ellerini"},{w:"الْكِبَارِ.",c:"c3",tr:"büyüklerin"}], trSent: "Saliha: Ve büyüklerin ellerini öperiz." },
+            { sp: "عَدْنَانُ", ar: [{w:"وَنَزُورُ",c:"c1",tr:"Ve ziyaret ederiz"},{w:"أَقَارِبَنَا",c:"c2",tr:"akrabalarımızı"},{w:"وَأَصْدِقَاءَنَا.",c:"c3",tr:"ve arkadaşlarımızı"}], trSent: "Adnan: Ve akrabalarımızı ile arkadaşlarımızı ziyaret ederiz." },
+            { sp: "الْمُدَرِّسَةُ", ar: [{w:"أَحْسَنْتُمْ",c:"c1",tr:"Aferin"},{w:"يَا",c:"c2",tr:"ey"},{w:"طُلَّابِي!",c:"c3",tr:"öğrencilerim!"}], trSent: "Öğretmen: Aferin öğrencilerim!" }
+        ];
+
+        // بيانات صح أو خطأ (صفحة 203)
+        const tfData = [
+            { q: "فِي الْإِسْلَامِ عِيدَانِ، وَهُمَا عِيدُ الْفِطْرِ وَعِيدُ الْأَضْحَى.", isTrue: true, tr: "İslam'da iki bayram vardır, onlar Ramazan Bayramı ve Kurban Bayramıdır." },
+            { q: "عِيدُ الْفِطْرِ فِي شَهْرِ ذِي الْحِجَّةِ.", isTrue: false, tr: "Ramazan Bayramı Zilhicce ayındadır." },
+            { q: "يَسْتَغْرِقُ عِيدُ الْفِطْرِ ثَلَاثَةَ أَيَّامٍ.", isTrue: true, tr: "Ramazan Bayramı üç gün sürer." },
+            { q: "عِيدُ الْأَضْحَى فِي شَهْرِ شَوَّالٍ.", isTrue: false, tr: "Kurban Bayramı Şevval ayındadır." },
+            { q: "يَسْتَغْرِقُ عِيدُ الْأَضْحَى ثَلَاثَةَ أَيَّامٍ.", isTrue: false, tr: "Kurban Bayramı üç gün sürer." },
+            { q: "نَلْبَسُ الْمَلَابِسَ الْعِيدِيَّةَ فِي صَبَاحِ الْعِيدِ.", isTrue: true, tr: "Bayram sabahı bayramlık kıyafetleri giyeriz." },
+            { q: "نَزُورُ أَقَارِبَنَا وَأَصْدِقَاءَنَا فِي الْعِيدِ.", isTrue: true, tr: "Bayramda akrabalarımızı ve arkadaşlarımızı ziyaret ederiz." },
+            { q: "نُصَلِّي صَلَاةَ الْعِيدِ فِي الْبَيْتِ.", isTrue: false, tr: "Bayram namazını evde kılarız." }
+        ];
+
+        // بيانات ترتيب الجمل (صفحة 205) مبعثرة
+        const orderData = [
+            { ar: "أَلْبَسُ الْمَلَابِسَ الْعِيدِيَّةَ فِي صَبَاحِ الْعِيدِ.", tr: "Bayram sabahı bayramlık kıyafetleri giyerim.", correctOrder: 2 },
+            { ar: "أَقُولُ «كُلُّ عَامٍ وَأَنْتُمْ بِخَيْرٍ»", tr: "«Her yıl iyilikle kalın (İyi bayramlar)» derim.", correctOrder: 7 },
+            { ar: "أُصَلِّي صَلَاةَ الْعِيدِ مَعَ وَالِدِي فِي الْمَسْجِدِ.", tr: "Camide babamla bayram namazını kılarım.", correctOrder: 3 },
+            { ar: "أَسْتَيْقِظُ مُبَكِّرًا فِي صَبَاحِ الْعِيدِ.", tr: "Bayram sabahı erkenden uyanırım.", correctOrder: 1 },
+            { ar: "جَدِّي يُعْطِينِي مَصْرُوفَ الْجَيْبِ.", tr: "Dedem bana cep harçlığı verir.", correctOrder: 5 },
+            { ar: "أَزُورُ أَقَارِبِي مَعَ أُسْرَتِي.", tr: "Ailemle birlikte akrabalarımı ziyaret ederim.", correctOrder: 6 },
+            { ar: "أُقَبِّلُ أَيْدِيَ الْكِبَارِ فِي أُسْرَتِي.", tr: "Ailemdeki büyüklerin ellerini öperim.", correctOrder: 4 }
+        ];
+
+        const blanksData = [
+            { ar1: "فِي الْإِسْلَامِ ", ans: "عِيدَانِ", ar2: "، وَهُمَا عِيدُ الْفِطْرِ وَعِيدُ الْأَضْحَى.", id: "w-aidan", trPre: "İslam'da ", trAns: "iki bayram", trPost: " vardır, onlar Ramazan ve Kurban Bayramıdır." },
+            { ar1: "أَسْتَيْقِظُ ", ans: "مُبَكِّرًا", ar2: " فِي صَبَاحِ الْعِيدِ.", id: "w-mubakkiran", trPre: "Bayram sabahı ", trAns: "erkenden", trPost: " uyanırım." },
+            { ar1: "أُصَلِّي صَلَاةَ الْعِيدِ مَعَ وَالِدِي فِي ", ans: "الْمَسْجِدِ", ar2: ".", id: "w-masjid", trPre: "Camide babamla bayram namazını ", trAns: "camide", trPost: " kılarım." },
+            { ar1: "أَزُورُ ", ans: "أَقَارِبِي", ar2: " مَعَ أُسْرَتِي.", id: "w-aqaribi", trPre: "Ailemle birlikte ", trAns: "akrabalarımı", trPost: " ziyaret ederim." },
+            { ar1: "أَقُولُ «كُلُّ عَامٍ وَأَنْتُمْ ", ans: "بِخَيْرٍ", ar2: "» أَثْنَاءَ الْمُعَايَدَةِ.", id: "w-bikhayr", trPre: "Bayramlaşma esnasında Her yıl ", trAns: "iyilikle kalın", trPost: " derim." }
+        ];
+
+        // ================= دوال بناء الواجهة =================
+
+        function buildSentenceHTML(arr) {
+            return arr.map(item => `<span class="w ${item.c}" data-tr="${item.tr}">${item.w}</span>`).join(' ');
+        }
+
+        function buildWordCardsHTML(arr) {
+            return arr.map(item => `
+                <div class="word-card">
+                    <div class="ar ${item.c}">${item.w}</div>
+                    <div class="tr" style="color:var(--${item.c})">${item.tr}</div>
+                </div>
+            `).join('');
+        }
+
+        // بناء صفحة المفردات
+        const vocabHTML = vocabData.map((item, index) => `
+            <div class="card">
+                <div class="ar-text">${buildSentenceHTML(item.ar)}</div>
+                <div class="btn-group">
+                    <button onclick="toggleElem('v-words-${index}')">📋 الكلمات / Kelimeler</button>
+                    <button onclick="toggleElem('v-tr-${index}')">🇹🇷 الترجمة الكاملة</button>
+                </div>
+                <div id="v-words-${index}" class="word-cards">${buildWordCardsHTML(item.ar)}</div>
+                <div id="v-tr-${index}" class="tr-text">${item.trSent}</div>
+            </div>
+        `).join('');
+        document.getElementById('vocabContainer').innerHTML = vocabHTML;
+
+        // بناء صفحة النص الكامل
+        const fullTextHTML = textData.map((item, index) => `
+            <div style="margin-top:20px; padding-top:15px; border-top:1px dashed #444;">
+                <div class="ar-text">${buildSentenceHTML(item.ar)}</div>
+                <div class="btn-group">
+                    <button onclick="toggleElem('t-words-${index}')">📋 Kelimeler</button>
+                    <button onclick="toggleElem('t-tr-${index}')">🇹🇷 Türkçe</button>
+                </div>
+                <div id="t-words-${index}" class="word-cards">${buildWordCardsHTML(item.ar)}</div>
+                <div id="t-tr-${index}" class="tr-text">${item.trSent}</div>
+            </div>
+        `).join('');
+        document.getElementById('fullTextContainer').innerHTML += fullTextHTML;
+
+        // بناء صفحة الأسئلة
+        const qsHTML = questionsData.map((item, index) => `
+            <div class="card">
+                <div class="ar-text" style="color: var(--c3);">${item.q}</div>
+                <div class="btn-group">
+                    <button onclick="toggleElem('q-tr-${index}')">🇹🇷 Çeviri</button>
+                    <button onclick="toggleElem('q-ans-${index}')">✅ الْجَوَابُ</button>
+                </div>
+                <div id="q-tr-${index}" class="tr-text" style="border-left-color: var(--c3);">${item.trQ}</div>
+                <div id="q-ans-${index}" style="display:none; margin-top:15px; padding:15px; background:#222; border-radius:8px;">
+                    <div class="ar-text" style="color: var(--c2); font-size:2rem;">${item.a}</div>
+                    <div class="tr-text" style="display:block; border-left-color: var(--c2); margin-top:5px;">${item.trA}</div>
+                </div>
+            </div>
+        `).join('');
+        document.getElementById('questionsContainer').innerHTML = qsHTML;
+
+        // بناء صفحة الحوار
+        const diagHTML = dialogueData.map((item, index) => `
+            <div class="dialogue-line">
+                <div class="speaker">${item.sp}:</div>
+                <div class="ar-text" style="font-size: 2rem;">${buildSentenceHTML(item.ar)}</div>
+                <div class="btn-group" style="margin-top:5px;">
+                    <button onclick="toggleElem('d-words-${index}')">📋 Kelimeler</button>
+                    <button onclick="toggleElem('d-tr-${index}')">🇹🇷 Türkçe</button>
+                </div>
+                <div id="d-words-${index}" class="word-cards">${buildWordCardsHTML(item.ar)}</div>
+                <div id="d-tr-${index}" class="tr-text">${item.trSent}</div>
+            </div>
+        `).join('');
+        document.getElementById('dialogueContainer').innerHTML = diagHTML;
+
+        // بناء صفحة صح أو خطأ
+        const tfHTML = tfData.map((item, index) => `
+            <div class="card">
+                <div class="ar-text">${item.q}</div>
+                <div class="tf-btns">
+                    <button class="tf-btn true" id="tf-true-${index}" onclick="checkTF(${index}, true)">✔️ صَحّ</button>
+                    <button class="tf-btn false" id="tf-false-${index}" onclick="checkTF(${index}, false)">✖️ خَطَأ</button>
+                    <button onclick="toggleElem('tf-tr-${index}')" style="margin-right:auto; font-size:0.9rem;">🇹🇷 Çeviri</button>
+                </div>
+                <div id="tf-tr-${index}" class="tr-text">${item.tr}</div>
+            </div>
+        `).join('');
+        document.getElementById('tfContainer').innerHTML = tfHTML;
+
+        // بناء صفحة الترتيب
+        let optionsHTML = '<option value="" disabled selected>-</option>';
+        for(let i=1; i<=7; i++) optionsHTML += `<option value="${i}">${i}</option>`;
+        
+        const orderHTML = orderData.map((item, index) => `
+            <div class="order-row">
+                <select class="order-select" id="order-sel-${index}" data-correct="${item.correctOrder}">
+                    ${optionsHTML}
+                </select>
+                <div style="flex-grow:1;">
+                    <div class="ar-text" style="font-size: 1.8rem;">${item.ar}</div>
+                    <div id="order-tr-${index}" class="tr-text" style="margin-top:5px;">${item.tr}</div>
+                </div>
+                <div class="order-status" id="order-status-${index}"></div>
+                <button onclick="toggleElem('order-tr-${index}')" style="padding: 5px 10px; font-size: 0.9rem;">🇹🇷</button>
+            </div>
+        `).join('');
+        document.getElementById('orderingContainer').innerHTML = orderHTML;
+
+        // بناء صفحة الفراغات (ميزة إخفاء الإجابة في الترجمة)
+        const blanksHTML = blanksData.map((item, index) => `
+            <div class="card">
+                <div class="ar-text">
+                    ${item.ar1} 
+                    <span class="blank" data-ans="${item.ans}" onclick="fillBlank(this)"></span> 
+                    ${item.ar2}
+                </div>
+                <div class="btn-group">
+                    <button onclick="toggleElem('b-tr-${index}')">🇹🇷 Çeviri</button>
+                    <button onclick="solveBlank(${index}, '${item.ans}', '${item.id}')">💡 Cevap</button>
+                </div>
+                <div id="b-tr-${index}" class="tr-text">
+                    ${item.trPre}
+                    <span id="tr-blank-show-${index}" class="tr-blank-placeholder">[...]</span>
+                    <span id="tr-ans-show-${index}" class="tr-ans-revealed">[${item.trAns}]</span>
+                    ${item.trPost}
+                </div>
+            </div>
+        `).join('');
+        document.getElementById('blanksContainer').innerHTML = blanksHTML;
+
+
+        // ================= الوظائف التفاعلية =================
+
+        function toggleElem(id) {
+            const el = document.getElementById(id);
+            if(el.style.display === 'none' || el.style.display === '') {
+                el.style.display = el.classList.contains('word-cards') ? 'flex' : 'block';
+                el.style.animation = 'fadeIn 0.3s ease';
+            } else {
+                el.style.display = 'none';
+            }
+        }
+
+        // Navigation (Floating Button)
+        function toggleMenu() {
+            document.getElementById('fabMenu').classList.toggle('show');
+        }
+
+        function navTo(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            
+            document.querySelectorAll('.fab-menu button').forEach(b => b.classList.remove('active-nav'));
+            event.target.classList.add('active-nav');
+            
+            toggleMenu();
+            window.scrollTo(0,0);
+        }
+
+        document.addEventListener('click', function(event) {
+            const fabContainer = document.querySelector('.fab-container');
+            if (!fabContainer.contains(event.target)) {
+                document.getElementById('fabMenu').classList.remove('show');
+            }
+        });
+
+        // ================= منطق صح أو خطأ =================
+        function checkTF(index, userChoice) {
+            const isCorrect = (tfData[index].isTrue === userChoice);
+            const trueBtn = document.getElementById(`tf-true-${index}`);
+            const falseBtn = document.getElementById(`tf-false-${index}`);
+            
+            // تعطيل الأزرار بعد الاختيار
+            trueBtn.classList.add('disabled');
+            falseBtn.classList.add('disabled');
+            
+            if (isCorrect) {
+                if(userChoice) trueBtn.classList.add('correct');
+                else falseBtn.classList.add('correct');
+            } else {
+                if(userChoice) {
+                    trueBtn.classList.add('wrong');
+                    falseBtn.classList.add('correct'); // إظهار الصواب
+                } else {
+                    falseBtn.classList.add('wrong');
+                    trueBtn.classList.add('correct'); // إظهار الصواب
+                }
+            }
+        }
+
+        // ================= منطق ترتيب الجمل =================
+        function checkOrdering() {
+            orderData.forEach((item, index) => {
+                const selectEl = document.getElementById(`order-sel-${index}`);
+                const statusEl = document.getElementById(`order-status-${index}`);
+                const userVal = parseInt(selectEl.value);
+                const correctVal = item.correctOrder;
+
+                if (isNaN(userVal)) {
+                    statusEl.textContent = '⚠️';
+                } else if (userVal === correctVal) {
+                    statusEl.textContent = '✅';
+                    selectEl.style.borderColor = "var(--success)";
+                    selectEl.style.color = "var(--success)";
+                } else {
+                    statusEl.textContent = '❌';
+                    selectEl.style.borderColor = "var(--error)";
+                    selectEl.style.color = "var(--error)";
+                }
+            });
+        }
+
+        // ================= منطق الفراغات =================
+        let selectedWordBtn = null;
+
+        function selectWord(btn) {
+            if(btn.classList.contains('used')) return;
+            if(selectedWordBtn) selectedWordBtn.classList.remove('selected');
+            selectedWordBtn = btn;
+            btn.classList.add('selected');
+        }
+
+        function fillBlank(blankSpan) {
+            if(!selectedWordBtn) return;
+            
+            if(blankSpan.dataset.filledId) {
+                document.getElementById(blankSpan.dataset.filledId).classList.remove('used');
+            }
+
+            blankSpan.textContent = selectedWordBtn.textContent;
+            blankSpan.dataset.filledId = selectedWordBtn.id;
+            blankSpan.style.color = "var(--accent)";
+            blankSpan.style.borderColor = "#888";
+            
+            selectedWordBtn.classList.add('used');
+            selectedWordBtn.classList.remove('selected');
+            selectedWordBtn = null;
+        }
+
+        function solveBlank(index, ans, wordId) {
+            const blanks = document.querySelectorAll('.blank');
+            const targetBlank = blanks[index];
+            
+            if(targetBlank.dataset.filledId && targetBlank.dataset.filledId !== wordId) {
+                document.getElementById(targetBlank.dataset.filledId).classList.remove('used');
+            }
+
+            targetBlank.textContent = ans;
+            targetBlank.dataset.filledId = wordId;
+            targetBlank.style.color = "var(--success)";
+            targetBlank.style.borderColor = "var(--success)";
+            
+            const bankBtn = document.getElementById(wordId);
+            bankBtn.classList.add('used');
+            bankBtn.classList.remove('selected');
+            if(selectedWordBtn === bankBtn) selectedWordBtn = null;
+
+            // إظهار الإجابة في الترجمة
+            document.getElementById('tr-blank-show-' + index).style.display = 'none';
+            document.getElementById('tr-ans-show-' + index).style.display = 'inline';
+        }
+
+        function checkAnswers() {
+            document.querySelectorAll('.blank').forEach((b, index) => {
+                if(!b.textContent.trim()) return;
+                
+                if(b.textContent.trim() === b.dataset.ans) {
+                    b.style.color = "var(--success)";
+                    b.style.borderColor = "var(--success)";
+                    // إظهار الإجابة في الترجمة
+                    document.getElementById('tr-blank-show-' + index).style.display = 'none';
+                    document.getElementById('tr-ans-show-' + index).style.display = 'inline';
+                } else {
+                    b.style.color = "var(--error)";
+                    b.style.borderColor = "var(--error)";
+                }
+            });
+        }
+    </script>
+</body>
+</html>
